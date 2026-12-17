@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quán Thử</title>
+<script>
+// Đặt tiêu đề trước khi GTM chạy, để GA4 ghi đúng tên từng trang
+(function () {
+  var t = new URLSearchParams(location.search).get('trang') || 'trang-chu';
+  var names = { 'trang-chu': 'Trang chủ', 'thuc-don': 'Thực đơn', 'mon': 'Chi tiết món', 'gio-hang': 'Giỏ hàng', 'thanh-toan': 'Thanh toán', 'cam-on': 'Đặt hàng thành công', 'dat-ban': 'Đặt bàn', 'bai-tap': 'Bài tập' };
+  document.title = (names[t] || 'Trang chủ') + ' | Quán Thử';
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TPM2PQ8P');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10243a;--soft:#4b6078;--blue:#1457c8;--blue-d:#0d3f96;--red:#c9271f;--milk:#f7d978;--sky:#e8f1fa;--line:#c5d5e6;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--white)}
+h1,h2,h3{font-family:"Bricolage Grotesque","Be Vietnam Pro",sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,60px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(25px,3.4vw,34px)}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.note{background:var(--milk);font-size:14px;text-align:center;padding:8px 16px}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding-top:14px;padding-bottom:14px}
+.logo{font:800 24px "Bricolage Grotesque",sans-serif;color:var(--blue);text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:8px 0;border-bottom:3px solid transparent;white-space:nowrap}
+nav a:hover,nav a[aria-current]{border-color:var(--red)}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:end;padding-top:72px}
+.hero p{font-size:18px;max-width:34ch;margin:18px 0 28px}
+.hero .txt{padding-bottom:72px}
+.row3{display:flex;justify-content:center;align-items:flex-end;gap:4px}
+.row3 svg{width:33%;height:auto;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:2px solid var(--blue);border-radius:6px;background:var(--blue);color:#fff;font:500 16px "Be Vietnam Pro",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--blue-d);border-color:var(--blue-d)}
+.btn.alt{background:transparent;color:var(--blue)}
+.btn.alt:hover{background:var(--sky)}
+.hero .btn{background:#fff;color:var(--blue-d);border-color:#fff}
+.hero .btn.alt{background:transparent;color:#fff}
+.hero .btn:hover{background:var(--milk);border-color:var(--milk);color:var(--ink)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hero :focus-visible{outline-color:var(--milk)}
+section.pg{padding:56px 0 72px}
+.lead{color:var(--soft);max-width:60ch;margin:12px 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 24px}
+.item{text-decoration:none;color:inherit;display:block}
+.pic{background:var(--sky);border-radius:6px;padding:20px 20px 0;display:flex;justify-content:center}
+.pic svg{height:170px;width:auto;display:block}
+.item:hover .pic{background:#d6e6f6}
+.item h3{margin:12px 0 2px}
+.price{font-variant-numeric:tabular-nums;font-weight:700;color:var(--red)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.two .pic svg{height:320px}
+.two .price{font-size:24px;margin:12px 0}
+.two .btns{margin-top:28px}
+table{width:100%;border-collapse:collapse;margin:24px 0}
+th,td{text-align:left;padding:12px 8px 12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--soft);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:0}
+.link{border:0;background:none;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer;padding:8px 0}
+form.f{max-width:460px;display:grid;gap:18px;margin-top:28px}
+form.f label{display:block;font-weight:500;margin-bottom:6px}
+input,select{width:100%;min-height:48px;padding:10px 12px;font:inherit;color:inherit;background:#fff;border:1px solid #7d93aa;border-radius:6px}
+.ok{background:#e3f3e6;border-radius:6px;padding:16px 18px;margin-top:24px;max-width:560px}
+.ex{border-top:1px solid var(--line);padding:22px 0;max-width:760px}
+.ex p{margin-top:6px}
+.ex details{margin-top:10px}
+.ex summary{cursor:pointer;color:var(--blue);font-weight:500;padding:4px 0}
+.ex ul{margin:8px 0 0;padding-left:20px}
+code{font:14px ui-monospace,Menlo,Consolas,monospace;background:var(--sky);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+footer{background:var(--ink);color:#fff;padding:40px 0 120px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+footer a{color:#fff;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+footer .sm{flex-basis:100%;color:#b9c8d8;font-size:14px}
+#log{position:fixed;right:16px;bottom:16px;width:min(340px,calc(100vw - 32px));background:#fff;border:2px solid var(--ink);border-radius:6px;z-index:5;font-size:14px}
+#log>summary{cursor:pointer;padding:10px 14px;font-weight:700}
+#log .in{padding:0 14px 12px;max-height:240px;overflow:auto}
+#log ol{list-style:none;margin:8px 0;padding:0}
+#log li{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+#log li span{display:block;color:var(--soft);font-size:13px}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:6px;padding:12px 18px;z-index:6}
+[hidden]{display:none!important}
+@media(max-width:720px){
+ .hero .wrap,.two{grid-template-columns:1fr;gap:24px}
+ .hero .wrap{padding-top:44px}.hero .txt{padding-bottom:0}.row3{max-width:300px;margin:0 auto}
+ .two .pic svg{height:220px}
+ .grid{grid-template-columns:1fr 1fr;gap:24px 14px}.pic{padding:14px 8px 0}.pic svg{height:130px}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TPM2PQ8P"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<p class="note">Web thực hành tracking. Không bán hàng thật, không thu thông tin cá nhân.</p>
+<header><div class="wrap">
+  <a class="logo" href="?trang=trang-chu">Quán Thử</a>
+  <nav aria-label="Menu chính">
+    <a href="?trang=thuc-don" data-p="thuc-don">Thực đơn</a>
+    <a href="?trang=dat-ban" data-p="dat-ban">Đặt bàn</a>
+    <a href="?trang=bai-tap" data-p="bai-tap">Bài tập</a>
+    <a href="?trang=gio-hang" data-p="gio-hang">Giỏ (<span id="count">0</span>)</a>
+  </nav>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+  <a href="https://www.instagram.com/" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#f7d978"/></svg>Instagram</a>
+  <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+  <a href="https://zalo.me/" target="_blank" rel="noopener">Zalo</a>
+  <a href="tel:+84000000000">Gọi quán</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Ho+Hoan+Kiem" target="_blank" rel="noopener">Chỉ đường</a>
+  <p class="sm">Quán Thử là quán hư cấu. Số điện thoại và các liên kết chỉ để tập đo lượt bấm.</p>
+</div></footer>
+<details id="log"><summary>Nhật ký dataLayer (<span id="logn">0</span>)</summary><div class="in">
+  <p>Những gì web tự báo cho GTM. Bấm link không hiện ở đây, vì việc đó do GTM tự bắt.</p>
+  <ol id="logl"></ol><button class="link" type="button" id="logx">Xoá nhật ký</button>
+</div></details>
+<div id="toast" role="status" hidden></div>
+
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var store = {
+  get: function (k, d) { try { var v = sessionStorage.getItem('quanthu_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set: function (k, v) { try { sessionStorage.setItem('quanthu_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+var vnd = function (n) { return n.toLocaleString('vi-VN') + 'đ'; };
+
+// ly: các lớp màu từ dưới lên [màu, phần chiều cao]
+var MENU = [
+  { id: 'nau-da', ten: 'Nâu đá', gia: 35000, mota: 'Cà phê phin với sữa đặc, đá đầy ly.', ly: [['#f3dfae', .22], ['#5a3418', .5]] },
+  { id: 'den-da', ten: 'Đen đá', gia: 30000, mota: 'Cà phê phin nguyên vị, ít đường.', ly: [['#2a1a12', .7]] },
+  { id: 'bac-xiu', ten: 'Bạc xỉu', gia: 39000, mota: 'Nhiều sữa, một chút cà phê ở trên.', ly: [['#faf0dc', .5], ['#8a5a34', .24]] },
+  { id: 'tra-dao', ten: 'Trà đào', gia: 45000, mota: 'Trà đen, đào ngâm và sả.', ly: [['#ee9a4d', .3], ['#c8641f', .44]] },
+  { id: 'tra-chanh', ten: 'Trà chanh', gia: 25000, mota: 'Trà xanh, chanh tươi, mật ong.', ly: [['#d9dc7a', .74]] },
+  { id: 'sua-chua', ten: 'Sữa chua cà phê', gia: 42000, mota: 'Sữa chua đánh đá, rưới cà phê.', ly: [['#ffffff', .52], ['#6b4022', .2]] }
+];
+function glass(m) {
+  var y = 150, s = '', h;
+  m.ly.forEach(function (l) { h = l[1] * 130; y -= h; s += '<rect x="10" y="' + y + '" width="100" height="' + (h + .5) + '" fill="' + l[0] + '"/>'; });
+  return '<svg viewBox="0 0 120 160" role="img" aria-label="Ly ' + m.ten + '"><clipPath id="c-' + m.id + '"><path d="M18 14 H102 L93 150 H27 Z"/></clipPath>'
+    + '<path d="M18 14 H102 L93 150 H27 Z" fill="#fff" fill-opacity=".55"/><g clip-path="url(#c-' + m.id + ')">' + s
+    + '<rect x="36" y="' + (y + 5) + '" width="22" height="22" rx="4" fill="#fff" opacity=".4" transform="rotate(-10 47 ' + (y + 16) + ')"/><rect x="63" y="' + (y + 10) + '" width="20" height="20" rx="4" fill="#fff" opacity=".4" transform="rotate(12 73 ' + (y + 20) + ')"/></g>'
+    + '<path d="M18 14 H102 L93 150 H27 Z" fill="none" stroke="#10243a" stroke-width="3" stroke-linejoin="round"/><path d="M78 2 L70 60" stroke="#c9271f" stroke-width="5" stroke-linecap="round"/></svg>';
+}
+
+/* ===== Báo sự kiện cho GTM, theo định dạng thương mại điện tử của GA4 ===== */
+window.dataLayer = window.dataLayer || [];
+function track(o) {
+  if (o.ecommerce) window.dataLayer.push({ ecommerce: null }); // xoá dữ liệu đơn trước
+  window.dataLayer.push(JSON.parse(JSON.stringify(o)));
+  var l = store.get('log', []); l.unshift(o); store.set('log', l.slice(0, 20)); drawLog(l.slice(0, 20));
+}
+function item(m, q) { return { item_id: m.id, item_name: m.ten, price: m.gia, quantity: q || 1 }; }
+function ecom(items) { return { currency: 'VND', value: items.reduce(function (a, i) { return a + i.price * i.quantity; }, 0), items: items }; }
+function drawLog(l) {
+  $('logn').textContent = l.length;
+  $('logl').innerHTML = l.map(function (o) {
+    var e = o.ecommerce, d = e ? [e.transaction_id, e.value != null ? 'value ' + e.value : '', e.items.length + ' món'].filter(Boolean).join(', ') : Object.keys(o).filter(function (k) { return k !== 'event'; }).map(function (k) { return k + ': ' + o[k]; }).join(', ');
+    return '<li><b>' + o.event + '</b><span>' + d + '</span></li>';
+  }).join('') || '<li>Chưa có sự kiện nào.</li>';
+}
+
+var cart = store.get('cart', {});
+function cartItems() { return MENU.filter(function (m) { return cart[m.id]; }).map(function (m) { return item(m, cart[m.id]); }); }
+function saveCart() { store.set('cart', cart); $('count').textContent = cartItems().reduce(function (a, i) { return a + i.quantity; }, 0); }
+var tm; function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(tm); tm = setTimeout(function () { $('toast').hidden = true; }, 2200); }
+function card(m) { return '<a class="item" href="?trang=mon&id=' + m.id + '"><div class="pic">' + glass(m) + '</div><h3>' + m.ten + '</h3><span class="price">' + vnd(m.gia) + '</span></a>'; }
+function page(h) { return '<section class="pg"><div class="wrap">' + h + '</div></section>'; }
+function lines(items) {
+  return '<table><thead><tr><th>Món</th><th class="n">Số lượng</th><th class="n">Thành tiền</th></tr></thead><tbody>' + items.map(function (i) { return '<tr><td>' + i.item_name + '</td><td class="n">' + i.quantity + '</td><td class="n">' + vnd(i.price * i.quantity) + '</td></tr>'; }).join('')
+    + '</tbody><tfoot><tr><td><b>Tổng</b></td><td></td><td class="n"><b class="price">' + vnd(ecom(items).value) + '</b></td></tr></tfoot></table>';
+}
+
+var EX = [
+  ['Đo lượt bấm Instagram', 'Chỉ chạy khi bấm Instagram, không chạy khi bấm Facebook.', ['Trigger: Chỉ đường liên kết, <code>Click URL</code> chứa <code>instagram.com</code>', 'Thẻ: HTML tùy chỉnh để thử, sau đó đổi sang GA4 Event <code>click_instagram</code>']],
+  ['Đo cả ba mạng xã hội bằng một trigger', 'Báo cáo vẫn phải phân biệt được khách bấm vào đâu.', ['Trigger: <code>Click URL</code> khớp biểu thức chính quy <code>instagram\\.com|facebook\\.com|zalo\\.me</code>', 'Thẻ: GA4 Event <code>click_social</code>, tham số <code>link_url</code> = <code>{{Click URL}}</code>']],
+  ['Đo nút gọi điện', 'Nút "Gọi quán" ở cuối trang.', ['Trigger: Chỉ đường liên kết, <code>Click URL</code> bắt đầu bằng <code>tel:</code>', 'Thẻ: GA4 Event <code>click_call</code>']],
+  ['Gắn GA4 cho mọi trang', 'Đi qua vài trang, GA4 Realtime phải thấy bạn.', ['Thẻ: Google tag, điền mã <code>G-...</code>', 'Trigger: Initialization - All Pages']],
+  ['Đo đặt bàn thành công', 'Bấm "Đặt bàn" khi form còn trống thì không được tính.', ['Trigger: Sự kiện tùy chỉnh <code>booking_success</code>', 'Biến: Biến lớp dữ liệu <code>guests</code>', 'Thẻ: GA4 Event <code>generate_lead</code>, tham số <code>guests</code>']],
+  ['Đo xem món và thêm giỏ', 'Gửi kèm tên món và giá.', ['Trigger: Sự kiện tùy chỉnh <code>view_item|add_to_cart|begin_checkout</code>, bật khớp biểu thức chính quy', 'Thẻ: GA4 Event, tên <code>{{Event}}</code>, bật gửi dữ liệu thương mại điện tử từ lớp dữ liệu']],
+  ['Đo đơn hàng', 'Tải lại trang cảm ơn thì đơn không được đếm lần hai.', ['Trigger: Sự kiện tùy chỉnh <code>purchase</code>', 'Thẻ: GA4 Event <code>purchase</code>, bật dữ liệu thương mại điện tử', 'Kiểm tra có đủ <code>transaction_id</code>, <code>value</code>, <code>currency</code>']],
+  ['Gửi đơn hàng sang Meta Pixel', 'Event Purchase trong Test Events phải có giá trị đơn.', ['Biến: Biến lớp dữ liệu <code>ecommerce.value</code>', 'Dùng lại trigger <code>purchase</code> ở bài 7', 'Thẻ: Meta Pixel <code>Purchase</code>, kèm <code>value</code> và <code>currency: VND</code>']]
+];
+
+var q = new URLSearchParams(location.search), trang = q.get('trang') || 'trang-chu';
+var VIEWS = {
+  'trang-chu': function () {
+    $('app').innerHTML = '<div class="hero"><div class="wrap"><div class="txt"><h1>Cà phê phin, ngồi vỉa hè.</h1><p>Gọi thử một ly, đặt thử một bàn. Mỗi bước đều có thứ để bạn đo.</p><div class="btns"><a class="btn" href="?trang=thuc-don">Xem thực đơn</a><a class="btn alt" href="?trang=dat-ban">Đặt bàn</a></div></div><div class="row3">' + [MENU[2], MENU[0], MENU[3]].map(glass).join('') + '</div></div></div>'
+      + page('<h2>Gọi nhiều nhất</h2><p class="lead">Chọn một món để xem chi tiết.</p><div class="grid">' + MENU.slice(0, 4).map(card).join('') + '</div>');
+  },
+  'thuc-don': function () {
+    $('app').innerHTML = page('<h2>Thực đơn</h2><p class="lead">Sáu món, giá đã gồm đá.</p><div class="grid">' + MENU.map(card).join('') + '</div>');
+    track({ event: 'view_item_list', ecommerce: { items: MENU.map(function (m) { return item(m); }) } });
+  },
+  'mon': function () {
+    var m = MENU.find(function (x) { return x.id === q.get('id'); }) || MENU[0];
+    $('app').innerHTML = page('<div class="two"><div class="pic">' + glass(m) + '</div><div><h2>' + m.ten + '</h2><p class="price">' + vnd(m.gia) + '</p><p>' + m.mota + '</p><div class="btns"><button class="btn" id="add" type="button">Thêm vào giỏ</button><a class="btn alt" href="?trang=gio-hang">Xem giỏ</a></div></div></div>');
+    track({ event: 'view_item', ecommerce: ecom([item(m)]) });
+    $('add').onclick = function () { cart[m.id] = (cart[m.id] || 0) + 1; saveCart(); track({ event: 'add_to_cart', ecommerce: ecom([item(m)]) }); toast('Đã thêm ' + m.ten + ' vào giỏ'); };
+  },
+  'gio-hang': function () {
+    var it = cartItems();
+    $('app').innerHTML = page('<h2>Giỏ hàng</h2>' + (it.length ? lines(it) + '<div class="btns"><a class="btn" href="?trang=thanh-toan">Thanh toán</a><button class="btn alt" type="button" id="clr">Xoá giỏ</button></div>' : '<p class="lead">Giỏ đang trống. Chọn một món trước nhé.</p><a class="btn" href="?trang=thuc-don">Xem thực đơn</a>'));
+    if (it.length) { track({ event: 'view_cart', ecommerce: ecom(it) }); $('clr').onclick = function () { cart = {}; saveCart(); VIEWS['gio-hang'](); }; }
+  },
+  'thanh-toan': function () {
+    var it = cartItems(); if (!it.length) return VIEWS['gio-hang']();
+    $('app').innerHTML = page('<h2>Thanh toán</h2>' + lines(it) + '<form class="f" id="pay"><div><label for="pm">Cách trả tiền</label><select id="pm" required><option value="">Chọn một cách</option><option value="tien_mat">Tiền mặt</option><option value="chuyen_khoan">Chuyển khoản</option></select></div><button class="btn" type="submit">Đặt hàng thử</button></form>');
+    track({ event: 'begin_checkout', ecommerce: ecom(it) });
+    $('pay').onsubmit = function (e) {
+      e.preventDefault();
+      var o = ecom(it); o.transaction_id = 'QT' + Date.now().toString(36).toUpperCase();
+      store.set('order', { e: o, pm: $('pm').value, sent: false }); cart = {}; saveCart();
+      location.href = '?trang=cam-on';
+    };
+  },
+  'cam-on': function () {
+    var o = store.get('order', null);
+    if (!o) { $('app').innerHTML = page('<h2>Chưa có đơn nào</h2><p class="lead">Đặt thử một đơn để tới trang này.</p><a class="btn" href="?trang=thuc-don">Xem thực đơn</a>'); return; }
+    $('app').innerHTML = page('<h2>Đặt hàng thành công</h2><p class="lead">Mã đơn <b>' + o.e.transaction_id + '</b>. Thử tải lại trang và xem nhật ký: purchase không được báo lần hai.</p>' + lines(o.e.items) + '<a class="btn" href="?trang=thuc-don">Đặt đơn khác</a>');
+    if (!o.sent) { o.sent = true; store.set('order', o); track({ event: 'purchase', payment_type: o.pm, ecommerce: o.e }); }
+  },
+  'dat-ban': function () {
+    $('app').innerHTML = page('<h2>Đặt bàn</h2><p class="lead">Form thử, không lưu ở đâu cả. Hãy thử bấm gửi khi còn trống.</p><form class="f" id="bk"><div><label for="d">Ngày</label><input id="d" type="date" required></div><div><label for="g">Số người</label><select id="g" required><option value="">Chọn số người</option><option>1</option><option>2</option><option>4</option><option>6</option></select></div><button class="btn" type="submit">Đặt bàn</button></form><p class="ok" id="ok" role="status" hidden>Đặt bàn thành công. Sự kiện booking_success vừa được báo cho GTM.</p>');
+    $('bk').onsubmit = function (e) { e.preventDefault(); track({ event: 'booking_success', guests: Number($('g').value) }); $('bk').hidden = true; $('ok').hidden = false; };
+  },
+  'bai-tap': function () {
+    $('app').innerHTML = page('<h2>Tám bài tập, làm theo thứ tự</h2><p class="lead">Tự làm trước, bí thì mở gợi ý. Kiểm tra bằng Xem trước trong GTM.</p>' + EX.map(function (x, i) { return '<div class="ex"><h3>' + (i + 1) + '. ' + x[0] + '</h3><p>' + x[1] + '</p><details><summary>Gợi ý</summary><ul>' + x[2].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></details></div>'; }).join(''));
+  }
+};
+saveCart(); drawLog(store.get('log', []));
+var nav = document.querySelector('nav a[data-p="' + (trang === 'mon' ? 'thuc-don' : trang) + '"]'); if (nav) nav.setAttribute('aria-current', 'page');
+(VIEWS[trang] || VIEWS['trang-chu'])();
+$('log').open = store.get('open', false);
+$('log').ontoggle = function () { store.set('open', $('log').open); };
+$('logx').onclick = function () { store.set('log', []); drawLog([]); };
+</script>
+</body>
+</html>
